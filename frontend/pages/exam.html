@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exam Management</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+  <style>
+    .exam-container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .exam-card {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      margin-bottom: 25px;
+    }
+
+    .exam-card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+
+    .exam-type {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .mid { background: #e0f2fe; color: #075985; }
+    .end { background: #ecfdf5; color: #166534; }
+    .practical { background: #fff7ed; color: #9a3412; }
+
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .seat {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .hallticket {
+      border: 1px dashed #9ca3af;
+      padding: 20px;
+      border-radius: 12px;
+      background: #f9fafb;
+    }
+
+    .hallticket h3 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .btn-area {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    /* PRINT */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .hallticket, .hallticket * {
+        visibility: visible;
+      }
+      .hallticket {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Back -->
+<div class="left-controls">
+  <a href="student-dashboard.html" class="back-btn">← Back</a>
+</div>
+
+<!-- Header -->
+<div class="college-header-centered">
+  <img src="../assets/images/logo.png" alt="College Logo">
+  <h2>Sir CR Reddy College of Engineering</h2>
+</div>
+
+<div class="exam-container">
+
+  <!-- EXAM SCHEDULE -->
+  <div class="exam-card">
+    <h2>Exam Schedule</h2>
+
+    <table>
+      <tr>
+        <th>Subject</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Type</th>
+      </tr>
+      <tr>
+        <td>Data Structures</td>
+        <td>15 April 2026</td>
+        <td>10:00 AM – 1:00 PM</td>
+        <td><span class="exam-type mid">Mid Exam</span></td>
+      </tr>
+      <tr>
+        <td>Operating Systems</td>
+        <td>17 April 2026</td>
+        <td>10:00 AM – 1:00 PM</td>
+        <td><span class="exam-type mid">Mid Exam</span></td>
+      </tr>
+      <tr>
+        <td>DBMS</td>
+        <td>19 April 2026</td>
+        <td>10:00 AM – 1:00 PM</td>
+        <td><span class="exam-type end">End Exam</span></td>
+      </tr>
+      <tr>
+        <td>Computer Networks</td>
+        <td>21 April 2026</td>
+        <td>2:00 PM – 5:00 PM</td>
+        <td><span class="exam-type end">End Exam</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SEATING ARRANGEMENT -->
+  <div class="exam-card">
+    <h2>Seating Arrangement</h2>
+
+    <div class="seat-grid">
+      <div class="seat"><b>Roll No:</b> CSE21A001</div>
+      <div class="seat"><b>Branch:</b> CSE</div>
+      <div class="seat"><b>Semester:</b> V</div>
+      <div class="seat"><b>Exam Center:</b> Main Block</div>
+      <div class="seat"><b>Hall:</b> B-Block</div>
+      <div class="seat"><b>Room No:</b> B204</div>
+      <div class="seat"><b>Seat No:</b> 18</div>
+      <div class="seat"><b>Invigilator:</b> Mr. Ramesh</div>
+    </div>
+  </div>
+
+  <!-- HALL TICKET -->
+  <div class="exam-card hallticket" id="hallTicket">
+    <h3>Hall Ticket</h3>
+
+    <div class="ticket-grid">
+      <div><b>Student Name:</b> Student Name</div>
+      <div><b>Roll No:</b> CSE21A001</div>
+      <div><b>Branch:</b> CSE</div>
+      <div><b>Semester:</b> V</div>
+      <div><b>Exam:</b> Mid / End Semester</div>
+      <div><b>Exam Center:</b> Sir CR Reddy College of Engineering</div>
+      <div><b>Hall:</b> B-Block</div>
+      <div><b>Room No:</b> B204</div>
+    </div>
+
+    <div class="btn-area">
+      <button class="btn" onclick="downloadHallTicket()">Download Hall Ticket</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function downloadHallTicket() {
+  window.print();
+}
+</script>
+
+</body>
+</html>

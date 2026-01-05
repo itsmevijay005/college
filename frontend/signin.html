@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Smart College</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="signin-container">
+
+            <!-- Logo -->
+            <div class="logo-small">
+                <img src="assets/images/logo.png" alt="Logo" class="logo-img">
+            </div>
+
+            <!-- Welcome Text -->
+            <h1>Welcome</h1>
+
+            <!-- Sign In Button -->
+            <button class="btn btn-primary" onclick="goToSignIn()">
+                🔐 Sign In
+            </button>
+
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        function goToSignIn() {
+            window.location.href = 'branches.html';
+        }
+    </script>
+
+</body>
+</html>

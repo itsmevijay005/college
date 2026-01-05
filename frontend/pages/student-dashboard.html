@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Dashboard</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+
+<body>
+
+<!-- Left Controls: Back + Menu SIDE BY SIDE -->
+<div class="left-controls">
+  <a href="student-login.html" class="back-btn">← Back</a>
+  <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+</div>
+
+
+
+<!-- Centered College Header -->
+<div class="college-header-centered">
+  <img src="../assets/images/logo.png" alt="College Logo">
+  <h2>Sir CR Reddy College of Engineering</h2>
+</div>
+
+<!-- Slide Menu -->
+<div class="side-menu" id="sideMenu">
+  <a href="profile.html">👤 Profile</a>
+  <a href="certification.html">📜 Certification</a>
+</div>
+
+
+
+
+
+<!-- Dashboard Cards -->
+<section class="dashboard-container">
+
+  <div class="card results">
+    <h4>Results</h4>
+    <p>View marks & GPA</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.card.results').forEach(function(el){
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){
+        window.location.href = 'results.html';
+      });
+    });
+  </script>
+
+  <div class="card attendance">
+    <h4>Attendance</h4>
+    <p>Overall: 82%</p>
+  </div>
+
+   <script>
+    document.querySelectorAll('.card.attendance').forEach(function(el){
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){
+        window.location.href = 'attendance.html';
+      });
+    });
+  </script>
+
+  <div class="card library">
+    <h4>Library</h4>
+    <p>Books issued & due</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.card.library').forEach(function(el){
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){
+        window.location.href = 'library.html';
+      });
+    });
+  </script>
+
+  <div class="card timetable">
+    <h4>Timetable</h4>
+    <p>Today’s schedule</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.card.timetable').forEach(function(el){
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){
+        window.location.href = 'timetable.html';
+      });
+    });
+  </script>
+
+
+ 
+
+  <div class="card fee">
+    <h4>Fee Report</h4>
+    <p>Due: ₹10,000</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.card.fee').forEach(function(el){
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){
+        window.location.href = 'fee.html';
+      });
+    });
+  </script>
+
+  <div class="card exam">
+    <h4>Exam Management</h4>
+    <p>Upcoming exams</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.card.exam').forEach(function(el){
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){
+        window.location.href = 'exam.html';
+      });
+    });
+  </script>
+
+  <div class="card notification">
+    <h4>Notification center</h4>
+    <p>Upcoming notifications</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.card.notification').forEach(function(el){
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){
+        window.location.href = 'notification.html';
+      });
+    });
+  </script>
+
+</section>
+
+<script>
+function toggleMenu() {
+  document.getElementById("sideMenu").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attendance Report</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    .attendance-container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .attendance-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      margin-bottom: 25px;
+    }
+
+    .attendance-card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background: #f1f5f9;
+    }
+
+    .summary-box {
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .good {
+      background: #ecfdf5;
+      color: #166534;
+    }
+
+    .low {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    canvas {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Back -->
+<div class="left-controls">
+  <a href="student-dashboard.html" class="back-btn">← Back</a>
+</div>
+
+<!-- Header -->
+<div class="college-header-centered">
+  <img src="../assets/images/logo.png" alt="College Logo">
+  <h2>Sir CR Reddy College of Engineering</h2>
+</div>
+
+<div class="attendance-container">
+
+  <!-- WEEKLY ATTENDANCE -->
+  <div class="attendance-card">
+    <h2>Weekly Attendance</h2>
+
+    <table>
+      <tr>
+        <th>Week</th>
+        <th>Conducted</th>
+        <th>Attended</th>
+        <th>%</th>
+      </tr>
+      <tr><td>Week 1</td><td>30</td><td>28</td><td>93%</td></tr>
+      <tr><td>Week 2</td><td>30</td><td>26</td><td>87%</td></tr>
+      <tr><td>Week 3</td><td>30</td><td>24</td><td>80%</td></tr>
+      <tr><td>Week 4</td><td>30</td><td>21</td><td>70%</td></tr>
+    </table>
+
+    <canvas id="weeklyChart" height="120"></canvas>
+  </div>
+
+  <!-- MONTHLY ATTENDANCE -->
+  <div class="attendance-card">
+    <h2>Monthly Attendance</h2>
+
+    <table>
+      <tr>
+        <th>Month</th>
+        <th>Conducted</th>
+        <th>Attended</th>
+        <th>%</th>
+      </tr>
+      <tr><td>January</td><td>120</td><td>98</td><td>81%</td></tr>
+      <tr><td>February</td><td>110</td><td>82</td><td>74%</td></tr>
+      <tr><td>March</td><td>100</td><td>88</td><td>88%</td></tr>
+    </table>
+
+    <canvas id="monthlyChart" height="120"></canvas>
+  </div>
+
+  <!-- TOTAL + LOW ATTENDANCE -->
+  <div class="attendance-card">
+    <h2>Overall Attendance Summary</h2>
+
+    <div id="attendanceStatus" class="summary-box"></div>
+
+    <canvas id="pieChart" height="120"></canvas>
+  </div>
+
+</div>
+
+<script>
+/* WEEKLY DATA */
+const weeklyConducted = [30, 30, 30, 30];
+const weeklyAttended  = [28, 26, 24, 21];
+
+/* MONTHLY DATA */
+const monthlyConducted = [120, 110, 100];
+const monthlyAttended  = [98, 82, 88];
+
+/* TOTAL CALCULATION */
+let totalC = 0, totalA = 0;
+monthlyConducted.forEach(v => totalC += v);
+monthlyAttended.forEach(v => totalA += v);
+
+const totalPercent = ((totalA / totalC) * 100).toFixed(2);
+const statusBox = document.getElementById("attendanceStatus");
+
+if (totalPercent < 75) {
+  statusBox.className = "summary-box low";
+  statusBox.innerText = `⚠ Low Attendance: ${totalPercent}% (Below 75%)`;
+} else {
+  statusBox.className = "summary-box good";
+  statusBox.innerText = `✅ Attendance: ${totalPercent}% (Eligible)`;
+}
+
+/* WEEKLY BAR CHART */
+new Chart(document.getElementById("weeklyChart"), {
+  type: "bar",
+  data: {
+    labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+    datasets: [
+      { label: "Conducted", data: weeklyConducted, backgroundColor: "#93c5fd" },
+      { label: "Attended", data: weeklyAttended, backgroundColor: "#4ade80" }
+    ]
+  }
+});
+
+/* MONTHLY BAR CHART */
+new Chart(document.getElementById("monthlyChart"), {
+  type: "bar",
+  data: {
+    labels: ["January", "February", "March"],
+    datasets: [
+      { label: "Conducted", data: monthlyConducted, backgroundColor: "#fde68a" },
+      { label: "Attended", data: monthlyAttended, backgroundColor: "#34d399" }
+    ]
+  }
+});
+
+/* PIE CHART */
+new Chart(document.getElementById("pieChart"), {
+  type: "pie",
+  data: {
+    labels: ["Attended", "Absent"],
+    datasets: [{
+      data: [totalA, totalC - totalA],
+      backgroundColor: ["#22c55e", "#ef4444"]
+    }]
+  }
+});
+</script>
+
+</body>
+</html>

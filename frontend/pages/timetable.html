@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weekly Timetable</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+  <style>
+    .timetable-container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .timetable-card {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    }
+
+    .timetable-card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+
+    .day {
+      background: #f8fafc;
+      font-weight: bold;
+    }
+
+    .break {
+      background: #fde68a;
+      font-weight: bold;
+    }
+
+    .half-day {
+      background: #e0f2fe;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Back -->
+<div class="left-controls">
+  <a href="student-dashboard.html" class="back-btn">← Back</a>
+</div>
+
+<!-- Header -->
+<div class="college-header-centered">
+  <img src="../assets/images/logo.png" alt="College Logo">
+  <h2>Sir CR Reddy College of Engineering</h2>
+</div>
+
+<div class="timetable-container">
+  <div class="timetable-card">
+
+    <h2>Weekly Class Timetable</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>9:00 - 10:00</th>
+          <th>10:00 - 11:00</th>
+          <th>11:00 - 12:00</th>
+          <th class="break">12:00 - 1:00<br>Lunch</th>
+          <th>1:00 - 2:00</th>
+          <th>2:00 - 3:00</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="day">Monday</td>
+          <td>Maths</td>
+          <td>DS</td>
+          <td>OS</td>
+          <td class="break">Break</td>
+          <td>DBMS</td>
+          <td>CN</td>
+        </tr>
+
+        <tr>
+          <td class="day">Tuesday</td>
+          <td>OS</td>
+          <td>Maths</td>
+          <td>CN</td>
+          <td class="break">Break</td>
+          <td>DBMS</td>
+          <td>Lab</td>
+        </tr>
+
+        <tr>
+          <td class="day">Wednesday</td>
+          <td>DBMS</td>
+          <td>CN</td>
+          <td>Maths</td>
+          <td class="break">Break</td>
+          <td>OS</td>
+          <td>Lab</td>
+        </tr>
+
+        <tr>
+          <td class="day">Thursday</td>
+          <td>CN</td>
+          <td>OS</td>
+          <td>DBMS</td>
+          <td class="break">Break</td>
+          <td>Maths</td>
+          <td>DS</td>
+        </tr>
+
+        <tr>
+          <td class="day">Friday</td>
+          <td>lab</td>
+          <td>lab</td>
+          <td>lab</td>
+          <td class="break">Break</td>
+          <td>OS</td>
+          <td>DBMS</td>
+        </tr>
+
+        <!-- SATURDAY HALF DAY -->
+        <tr class="half-day">
+          <td class="day">Saturday</td>
+          <td>Maths</td>
+          <td>CN</td>
+          <td>Seminar</td>
+          <td colspan="3"></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+</body>
+</html>
